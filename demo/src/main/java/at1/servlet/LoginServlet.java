@@ -23,8 +23,7 @@ public class LoginServlet extends HttpServlet {
 		if (name.equals(nomeCorreto) && password.equals(senhaCorreta)) {
 			req.getRequestDispatcher("welcome.jsp").forward(req, resp);
 		} else {
-			System.out.println("Recarregando página");
-			req.setAttribute("mensagemErro", "Invalid credentials");
+			req.setAttribute("mensagemErro", "<p class=\"mensagemErro\">Invalid credentials</p>");
 			req.getRequestDispatcher("index.jsp").forward(req, resp);
 		}
 	}
